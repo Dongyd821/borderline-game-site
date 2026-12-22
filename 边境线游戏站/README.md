@@ -14,8 +14,15 @@
 ├── 边境线-安装说明.md
 └── 边境线游戏站/
     ├── index.html
-    └── README.md
+    ├── README.md
+    └── images/
+        ├── 01-borderline-frontline.png
+        ├── 02-six-battlefields.png
+        ├── 03-combined-arms.png
+        └── 04-eight-factions.png
 ```
+
+首页宣传区使用本地图片轮播，支持自动播放、手动切换、键盘方向键和触屏滑动。宣传内容与游戏一致：六种地图、五倍战区、八国阵营，以及海陆空联合编队、防空、运输与救援。
 
 ## 免费发布到 GitHub Pages
 
