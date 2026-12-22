@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <meta name="description" content="边境线：免费体验原创 3D 即时战略游戏，下载 Windows 安装版或免安装版。">
+  <title>边境线 · 免费游戏站</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111713;
+      --panel: #19211c;
+      --panel-soft: #1d2821;
+      --line: #334139;
+      --ink: #edf2eb;
+      --muted: #a4b0a7;
+      --green: #b7db72;
+      --green-dark: #233323;
+      --red: #df634e;
+      --sand: #d3b77f;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      font-family: "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(104, 132, 72, .12), transparent 34rem),
+        var(--bg);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { border-bottom: 1px solid rgba(164, 176, 167, .15); }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--green);
+      color: var(--green);
+      font: 700 17px var(--mono);
+      transform: rotate(45deg);
+    }
+    .brand-mark span { transform: rotate(-45deg); }
+    .brand small { display: block; color: var(--muted); font: 10px var(--mono); letter-spacing: .16em; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+    .nav-links .nav-download { color: var(--ink); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.03fr;
+      align-items: center;
+      gap: clamp(32px, 6vw, 78px);
+      padding: 66px 0 74px;
+    }
+    .eyebrow, .section-kicker {
+      color: var(--green);
+      font: 11px var(--mono);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: "■"; padding-right: 10px; color: var(--red); }
+    h1 {
+      max-width: 600px;
+      margin: 18px 0 18px;
+      font-size: clamp(45px, 7vw, 78px);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy {
+      max-width: 480px;
+      color: #b6c0b8;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--green); }
+    .button-primary { border-color: var(--green); background: var(--green); color: #182016; }
+    .button-primary:hover { background: #c8e88d; }
+    .button-arrow { font: 16px var(--mono); }
+    .hero-footnote { margin: 18px 0 0; color: #89978d; font-size: 12px; }
+    .hero-art {
+      position: relative;
+      overflow: hidden;
+      min-height: 370px;
+      border: 1px solid #465448;
+      border-radius: 6px;
+      background: #202a22;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .28);
+    }
+    .hero-art::after {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(217, 236, 191, .08);
+      content: "";
+      pointer-events: none;
+    }
+    .art-label {
+      position: absolute;
+      z-index: 1;
+      top: 16px;
+      left: 17px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      background: rgba(15, 21, 17, .82);
+      color: #dae3d8;
+      font: 10px var(--mono);
+      letter-spacing: .12em;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 11px var(--red); }
+    .map-svg { display: block; width: 100%; height: 100%; min-height: 370px; }
+    .map-caption {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      color: #c6d0c5;
+      font: 10px var(--mono);
+      letter-spacing: .12em;
+      text-shadow: 0 1px 5px #111;
+    }
+
+    .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { min-height: 88px; display: flex; flex-direction: column; justify-content: center; padding: 10px 24px; border-right: 1px solid var(--line); }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border-right: 0; }
+    .fact strong { font-size: 15px; }
+    .fact span { margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .fact-mark { color: var(--green); font: 12px var(--mono); }
+
+    section.content { padding: 82px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    h2 { margin: 10px 0 0; font-size: clamp(28px, 4vw, 38px); letter-spacing: -.035em; }
+    .section-intro { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .featured {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      overflow: hidden;
+      border: 1px solid #47584a;
+      border-radius: 6px;
+      background: linear-gradient(120deg, #1d2921, #19211c);
+    }
+    .featured-main { padding: clamp(24px, 4vw, 38px); }
+    .version-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border: 1px solid #506345;
+      color: var(--green);
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+    }
+    .featured h3 { margin: 18px 0 10px; font-size: 25px; }
+    .featured p { color: #b4beb5; font-size: 13px; line-height: 1.8; }
+    .feature-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 25px; }
+    .feature-list span { padding: 6px 9px; border-radius: 3px; background: #29362c; color: #c4d2c2; font-size: 11px; }
+    .featured-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px;
+      border-left: 1px solid #3c493f;
+      background: rgba(13, 18, 15, .24);
+    }
+    .file-note { color: var(--muted); font: 11px/1.8 var(--mono); overflow-wrap: anywhere; }
+    .download-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .download-card {
+      display: flex;
+      min-height: 132px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--panel);
+      text-decoration: none;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .download-card:hover { transform: translateY(-2px); border-color: #71835f; background: #1d2821; }
+    .download-card strong { display: block; font-size: 14px; }
+    .download-card small { display: block; margin-top: 7px; color: var(--muted); font-size: 11px; }
+    .download-card .file-name { color: #809086; font: 10px/1.6 var(--mono); overflow-wrap: anywhere; }
+    .download-card .get { color: var(--green); font-size: 12px; font-weight: 700; }
+    .download-help { margin-top: 18px; color: #89978d; font-size: 12px; line-height: 1.8; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .about-card { padding: 25px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+    .about-card .number { color: var(--green); font: 12px var(--mono); }
+    .about-card h3 { margin: 14px 0 9px; font-size: 18px; }
+    .about-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .comments {
+      padding: clamp(24px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+    }
+    .comment-placeholder { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
+    .comment-placeholder p { max-width: 610px; margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .comment-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--sand);
+      font: 11px var(--mono);
+      white-space: nowrap;
+    }
+    .comment-status::before { width: 7px; height: 7px; border-radius: 50%; background: var(--sand); content: ""; }
+    .config-help { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); color: #8f9b92; font-size: 11px; line-height: 1.8; }
+    .config-help code { color: #c4d2c2; font-family: var(--mono); }
+    #giscus { margin-top: 18px; }
+    footer { padding: 26px 0 34px; border-top: 1px solid var(--line); color: #87948b; font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 18px; }
+    .footer-row a { color: #b6c4b8; text-decoration: none; }
+    .footer-row a:hover { color: var(--green); }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 11px; }
+      .nav-links a:first-child { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 47px 0 52px; }
+      .hero-art, .map-svg { min-height: 300px; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .fact { min-height: 76px; padding: 10px 16px; }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(3), .fact:nth-child(4) { border-top: 1px solid var(--line); }
+      .fact:nth-child(3) { padding-left: 0; }
+      section.content { padding: 60px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .featured { grid-template-columns: 1fr; }
+      .featured-side { border-top: 1px solid #3c493f; border-left: 0; }
+    }
+    @media (max-width: 520px) {
+      .brand { font-size: 13px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 10px; }
+      .hero-art, .map-svg { min-height: 250px; }
+      .download-grid, .about-grid { grid-template-columns: 1fr; }
+      .download-card { min-height: 112px; }
+      .comment-placeholder { grid-template-columns: 1fr; }
+      .comment-status { white-space: normal; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="边境线首页">
+        <span class="brand-mark" aria-hidden="true"><span>边</span></span>
+        <span>边境线<small>FREE GAME STATION</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">游戏介绍</a>
+        <a href="#downloads">下载中心</a>
+        <a href="#comments">评论区</a>
+        <a class="nav-download" href="#downloads">获取游戏 ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">独立游戏 · 即时战略</div>
+        <h1>你的战场，<br><em>由你指挥。</em></h1>
+        <p class="hero-copy">免费体验原创 3D 即时战略游戏《边境线》。建设基地、集结陆海空部队，在辽阔战场上争夺主动权与最后的胜利。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="../index.html"><span class="button-arrow">▶</span> 立即试玩</a>
+          <a class="button" href="#downloads">下载游戏 <span class="button-arrow">↓</span></a>
+        </div>
+        <p class="hero-footnote">可直接试玩 · Windows 10/11 安装版与免安装版 · 单人离线游戏</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="以绿色地形和战术标记绘制的原创战场示意图">
+        <div class="art-label"><span class="live-dot"></span> 战区 04 / 前线态势</div>
+        <svg class="map-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0V32" fill="none" stroke="#a2b59b" stroke-opacity=".13" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="terrain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#455640"/>
+              <stop offset="1" stop-color="#263b2d"/>
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop offset="0" stop-color="#db7154" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#db7154" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#terrain)"/>
+          <path d="M0 65 96 24l79 22 63-24 71 33 90-26 62 36 83-14 96 39v50l-69 27-24 52-74 17-44 66-100 9-54 42H0Z" fill="#758166" opacity=".27"/>
+          <path d="M0 301 91 267l73 27 81-39 97 26 65-48 103 20 65-40 65 14v193H0Z" fill="#172a25" opacity=".55"/>
+          <path d="M-20 354c119-62 175-72 279-67 95 5 139-8 225-59 70-41 111-61 180-64" fill="none" stroke="#d3b77f" stroke-opacity=".54" stroke-width="18"/>
+          <path d="M-20 354c119-62 175-72 279-67 95 5 139-8 225-59 70-41 111-61 180-64" fill="none" stroke="#29342c" stroke-width="12" stroke-dasharray="3 8"/>
+          <rect width="640" height="420" fill="url(#grid)"/>
+          <circle cx="488" cy="152" r="115" fill="url(#glow)"/>
+          <g fill="#91ab75" opacity=".6">
+            <path d="m87 123 12-24 12 24h-8l9 15H86l9-15Z"/><path d="m137 104 10-20 11 20h-7l8 13h-23l8-13Z"/>
+            <path d="m216 188 11-22 11 22h-7l8 14h-24l8-14Z"/><path d="m366 91 12-23 12 23h-8l9 15h-26l9-15Z"/>
+            <path d="m557 275 12-23 12 23h-8l9 15h-26l9-15Z"/><path d="m309 337 10-20 11 20h-7l8 13h-23l8-13Z"/>
+          </g>
+          <g stroke="#d6e0d1" stroke-opacity=".46" stroke-width="1">
+            <path d="M77 253h54v43H77zM91 240h26v13H91zM91 271h26M104 253v43"/>
+            <path d="M467 81h54v43h-54zM481 68h26v13h-26zM481 99h26M494 81v43"/>
+          </g>
+          <g>
+            <circle cx="106" cy="264" r="24" fill="#9fc46f" fill-opacity=".12" stroke="#b7db72" stroke-opacity=".7" stroke-dasharray="3 4"/>
+            <path d="m106 253 12 11-12 11-12-11z" fill="#b7db72"/><circle cx="106" cy="264" r="3" fill="#263323"/>
+            <circle cx="493" cy="104" r="25" fill="#df634e" fill-opacity=".1" stroke="#df634e" stroke-opacity=".75" stroke-dasharray="3 4"/>
+            <path d="m493 91 13 13-13 13-13-13z" fill="#df634e"/><path d="m489 100 8 8m0-8-8 8" stroke="#2b1715" stroke-width="2"/>
+          </g>
+          <g fill="#dbe3d7" font-family="monospace" font-size="9" letter-spacing="2">
+            <text x="54" y="221">ALPHA BASE</text><text x="451" y="57">HOSTILE ZONE</text>
+            <text x="282" y="218" fill="#d3b77f">SUPPLY ROUTE</text>
+          </g>
+          <g stroke="#e4ebdf" stroke-opacity=".35" fill="none">
+            <path d="M18 22h24M18 22v24M622 22h-24M622 22v24M18 398h24M18 398v-24M622 398h-24M622 398v-24"/>
+            <path d="M32 54v22m-4-18 4-4 4 4" />
+          </g>
+          <text x="24" y="95" fill="#dbe3d7" font-family="monospace" font-size="8" letter-spacing="1">N</text>
+        </svg>
+        <div class="map-caption">37° 18′ N &nbsp; / &nbsp; MAP GRID 04-B</div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="wrap facts-grid">
+        <div class="fact"><span class="fact-mark">01 / PLAY</span><strong>免费游玩</strong><span>打开网页，即刻进入战场</span></div>
+        <div class="fact"><span class="fact-mark">02 / BUILD</span><strong>基地经营</strong><span>采集资源，发展战争工业</span></div>
+        <div class="fact"><span class="fact-mark">03 / COMMAND</span><strong>即时指挥</strong><span>陆海空单位，多兵种协同</span></div>
+        <div class="fact"><span class="fact-mark">04 / OFFLINE</span><strong>单人离线</strong><span>本地运行，无需注册</span></div>
+      </div>
+    </div>
+
+    <section class="content wrap" id="downloads">
+      <div class="section-heading">
+        <div><div class="section-kicker">Download / 01</div><h2>选择你的版本</h2></div>
+        <p class="section-intro">选择 Windows 安装版，或下载免安装压缩包自行解压。也可以直接在浏览器中试玩。</p>
+      </div>
+      <article class="featured">
+        <div class="featured-main">
+          <span class="version-tag">WINDOWS 10 / 11&nbsp; · &nbsp;INSTALLER</span>
+          <h3>Windows 安装版</h3>
+          <p>运行安装程序，即可安装边境线并创建桌面快捷方式。无需管理员权限；需已安装 Microsoft Edge 或 Google Chrome，并支持 WebGL。</p>
+          <div class="feature-list"><span>桌面快捷方式</span><span>当前用户安装</span><span>离线运行</span><span>无需下载游戏资源</span></div>
+          <a class="button button-primary" href="../边境线-安装程序.exe" download="边境线-安装程序.exe">下载 Windows 安装程序 <span class="button-arrow">↓</span></a>
+        </div>
+        <div class="featured-side">
+          <div><div class="section-kicker">Install notes</div><p>安装包没有代码签名证书，Windows 可能提示“发布者未知”。请仅在确认来源可信时运行。</p></div>
+          <div class="file-note">文件：边境线-安装程序.exe<br>系统：Windows 10 / 11<br>卸载：Windows“已安装的应用”</div>
+        </div>
+      </article>
+      <div class="download-grid" aria-label="其他游戏获取方式">
+        <a class="download-card" href="../边境线-免安装版.zip" download="边境线-免安装版.zip">
+          <div><strong>免安装版 ZIP</strong><small>解压后用浏览器打开 index.html</small></div>
+          <span class="file-name">边境线-免安装版.zip</span><span class="get">下载免安装版 ↗</span>
+        </a>
+        <a class="download-card" href="../index.html">
+          <div><strong>浏览器直接试玩</strong><small>无需下载，直接打开当前游戏</small></div>
+          <span class="file-name">适用于支持 WebGL 的桌面浏览器</span><span class="get">立即试玩 ↗</span>
+        </a>
+      </div>
+      <p class="download-help">免安装版请完整解压并保留旁边的 <code>assets</code> 文件夹。安装版适用于 Windows 10/11；更多安装与卸载说明见<a href="../边境线-安装说明.md">安装说明</a>。</p>
+    </section>
+
+    <section class="content wrap" id="about">
+      <div class="section-heading">
+        <div><div class="section-kicker">About / 02</div><h2>在前线建立你的优势</h2></div>
+        <p class="section-intro">一款原创单人即时战略游戏。管理资源、布置防线，带领自己的部队向敌方基地推进；可浏览器即玩，也提供 Windows 桌面安装包。</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-card"><span class="number">01 — BUILD</span><h3>建设与发展</h3><p>部署电厂、矿场、兵营和战车工厂，维持能源与资源供应，让基地持续运转。</p></article>
+        <article class="about-card"><span class="number">02 — COMMAND</span><h3>多兵种协同</h3><p>指挥步兵、坦克、飞机与舰船，运用编队和集合点，让不同作战单位协同推进。</p></article>
+        <article class="about-card"><span class="number">03 — EXPLORE</span><h3>多样战场</h3><p>从草原、沙漠到冰原与群岛，选择不同地形，调整你的作战路线与部署。</p></article>
+        <article class="about-card"><span class="number">04 — PLAY</span><h3>选择你的方式</h3><p>支持浏览器直接试玩、免安装 ZIP 和 Windows 10/11 安装程序。游戏为单人离线体验，建议使用鼠标操作。</p></article>
+      </div>
+    </section>
+
+    <section class="content wrap" id="comments">
+      <div class="section-heading">
+        <div><div class="section-kicker">Community / 03</div><h2>玩家评论</h2></div>
+        <p class="section-intro">欢迎分享你的战术、反馈与建议。评论区由 Giscus 提供，使用 GitHub Discussions。</p>
+      </div>
+      <div class="comments">
+        <div class="comment-placeholder" id="comment-placeholder">
+          <div>
+            <div class="section-kicker">Giscus discussion</div>
+            <p>评论功能尚未配置。站点维护者完成下方 README 中的 Giscus 设置后，评论区会显示在这里；目前不会提交或保存评论。</p>
+          </div>
+          <span class="comment-status" id="comment-status">等待站点配置</span>
+        </div>
+        <div id="giscus" aria-live="polite"></div>
+        <p class="config-help">启用评论需要公开 GitHub 仓库、已开启的 Discussions、有效的 Discussion 分类，以及从 <code>giscus.app</code> 获取的 repoId 和 categoryId。评论者需要 GitHub 账号。详细步骤见站点目录中的 README。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>边境线 · 免费游戏站 &nbsp; / &nbsp; 原创 3D 即时战略游戏</span>
+      <span><a href="../index.html">立即试玩</a> &nbsp; · &nbsp; <a href="#top">回到顶部 ↑</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const config = {
+        repo: "",
+        repoId: "",
+        category: "",
+        categoryId: ""
+      };
+      const complete = Object.values(config).every(value => value.trim().length > 0);
+      if (!complete) return;
+
+      const placeholder = document.getElementById("comment-placeholder");
+      const status = document.getElementById("comment-status");
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-repo", config.repo);
+      script.setAttribute("data-repo-id", config.repoId);
+      script.setAttribute("data-category", config.category);
+      script.setAttribute("data-category-id", config.categoryId);
+      script.setAttribute("data-mapping", "pathname");
+      script.setAttribute("data-strict", "0");
+      script.setAttribute("data-reactions-enabled", "1");
+      script.setAttribute("data-emit-metadata", "0");
+      script.setAttribute("data-input-position", "top");
+      script.setAttribute("data-theme", "dark");
+      script.setAttribute("data-lang", "zh-CN");
+      script.setAttribute("data-loading", "lazy");
+      script.addEventListener("load", function () {
+        placeholder.hidden = true;
+      });
+      script.addEventListener("error", function () {
+        status.textContent = "评论服务暂时无法加载";
+      });
+      document.getElementById("giscus").appendChild(script);
+      status.textContent = "正在连接评论服务";
+    }());
+  </script>
+</body>
+</html>

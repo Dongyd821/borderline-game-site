@@ -1,0 +1,380 @@
+[
+  {
+    "file": "hq-green.glb",
+    "name": "指挥中心",
+    "team": "green",
+    "triangles": 636,
+    "bytes": 70532
+  },
+  {
+    "file": "hq-red.glb",
+    "name": "指挥中心",
+    "team": "red",
+    "triangles": 636,
+    "bytes": 70532
+  },
+  {
+    "file": "power-green.glb",
+    "name": "磁能电厂",
+    "team": "green",
+    "triangles": 972,
+    "bytes": 87104
+  },
+  {
+    "file": "power-red.glb",
+    "name": "磁能电厂",
+    "team": "red",
+    "triangles": 972,
+    "bytes": 87104
+  },
+  {
+    "file": "refinery-green.glb",
+    "name": "矿石精炼厂",
+    "team": "green",
+    "triangles": 484,
+    "bytes": 62612
+  },
+  {
+    "file": "refinery-red.glb",
+    "name": "矿石精炼厂",
+    "team": "red",
+    "triangles": 484,
+    "bytes": 62612
+  },
+  {
+    "file": "barracks-green.glb",
+    "name": "步兵兵营",
+    "team": "green",
+    "triangles": 292,
+    "bytes": 37512
+  },
+  {
+    "file": "barracks-red.glb",
+    "name": "步兵兵营",
+    "team": "red",
+    "triangles": 292,
+    "bytes": 37512
+  },
+  {
+    "file": "factory-green.glb",
+    "name": "战车工厂",
+    "team": "green",
+    "triangles": 480,
+    "bytes": 68640
+  },
+  {
+    "file": "factory-red.glb",
+    "name": "战车工厂",
+    "team": "red",
+    "triangles": 480,
+    "bytes": 68636
+  },
+  {
+    "file": "turret-green.glb",
+    "name": "哨戒炮塔",
+    "team": "green",
+    "triangles": 192,
+    "bytes": 18416
+  },
+  {
+    "file": "turret-red.glb",
+    "name": "哨戒炮塔",
+    "team": "red",
+    "triangles": 192,
+    "bytes": 18412
+  },
+  {
+    "file": "infantry-green.glb",
+    "name": "突击步兵",
+    "team": "green",
+    "triangles": 132,
+    "bytes": 16280
+  },
+  {
+    "file": "infantry-red.glb",
+    "name": "突击步兵",
+    "team": "red",
+    "triangles": 132,
+    "bytes": 16280
+  },
+  {
+    "file": "rocket-green.glb",
+    "name": "反装甲兵",
+    "team": "green",
+    "triangles": 132,
+    "bytes": 16436
+  },
+  {
+    "file": "rocket-red.glb",
+    "name": "反装甲兵",
+    "team": "red",
+    "triangles": 132,
+    "bytes": 16436
+  },
+  {
+    "file": "tank-green.glb",
+    "name": "犀牛主战坦克",
+    "team": "green",
+    "triangles": 660,
+    "bytes": 62308
+  },
+  {
+    "file": "tank-red.glb",
+    "name": "犀牛主战坦克",
+    "team": "red",
+    "triangles": 660,
+    "bytes": 62308
+  },
+  {
+    "file": "heavy-green.glb",
+    "name": "猛犸重型坦克",
+    "team": "green",
+    "triangles": 912,
+    "bytes": 82124
+  },
+  {
+    "file": "heavy-red.glb",
+    "name": "猛犸重型坦克",
+    "team": "red",
+    "triangles": 912,
+    "bytes": 82120
+  },
+  {
+    "file": "harvester-green.glb",
+    "name": "装甲采矿车",
+    "team": "green",
+    "triangles": 696,
+    "bytes": 67684
+  },
+  {
+    "file": "harvester-red.glb",
+    "name": "装甲采矿车",
+    "team": "red",
+    "triangles": 696,
+    "bytes": 67684
+  },
+  {
+    "file": "research-green.glb",
+    "name": "科研楼",
+    "team": "green",
+    "triangles": 360,
+    "bytes": 21976
+  },
+  {
+    "file": "research-red.glb",
+    "name": "科研楼",
+    "team": "red",
+    "triangles": 360,
+    "bytes": 21976
+  },
+  {
+    "file": "repair-green.glb",
+    "name": "维修车间",
+    "team": "green",
+    "triangles": 144,
+    "bytes": 21288
+  },
+  {
+    "file": "repair-red.glb",
+    "name": "维修车间",
+    "team": "red",
+    "triangles": 144,
+    "bytes": 21284
+  },
+  {
+    "file": "nuclear-green.glb",
+    "name": "核电站",
+    "team": "green",
+    "triangles": 368,
+    "bytes": 31240
+  },
+  {
+    "file": "nuclear-red.glb",
+    "name": "核电站",
+    "team": "red",
+    "triangles": 368,
+    "bytes": 31240
+  },
+  {
+    "file": "silo-green.glb",
+    "name": "核武器发射井",
+    "team": "green",
+    "triangles": 216,
+    "bytes": 22048
+  },
+  {
+    "file": "silo-red.glb",
+    "name": "核武器发射井",
+    "team": "red",
+    "triangles": 216,
+    "bytes": 22048
+  },
+  {
+    "file": "airport-green.glb",
+    "name": "飞机场",
+    "team": "green",
+    "triangles": 168,
+    "bytes": 24824
+  },
+  {
+    "file": "airport-red.glb",
+    "name": "飞机场",
+    "team": "red",
+    "triangles": 168,
+    "bytes": 24824
+  },
+  {
+    "file": "shipyard-green.glb",
+    "name": "造船厂",
+    "team": "green",
+    "triangles": 132,
+    "bytes": 19440
+  },
+  {
+    "file": "shipyard-red.glb",
+    "name": "造船厂",
+    "team": "red",
+    "triangles": 132,
+    "bytes": 19436
+  },
+  {
+    "file": "missile-green.glb",
+    "name": "导弹车",
+    "team": "green",
+    "triangles": 564,
+    "bytes": 46632
+  },
+  {
+    "file": "missile-red.glb",
+    "name": "导弹车",
+    "team": "red",
+    "triangles": 564,
+    "bytes": 46632
+  },
+  {
+    "file": "airship-green.glb",
+    "name": "飞艇",
+    "team": "green",
+    "triangles": 1088,
+    "bytes": 41328
+  },
+  {
+    "file": "airship-red.glb",
+    "name": "飞艇",
+    "team": "red",
+    "triangles": 1088,
+    "bytes": 41328
+  },
+  {
+    "file": "helicopter-green.glb",
+    "name": "直升机",
+    "team": "green",
+    "triangles": 336,
+    "bytes": 27104
+  },
+  {
+    "file": "helicopter-red.glb",
+    "name": "直升机",
+    "team": "red",
+    "triangles": 336,
+    "bytes": 27100
+  },
+  {
+    "file": "fighter-green.glb",
+    "name": "战斗机",
+    "team": "green",
+    "triangles": 74,
+    "bytes": 10484
+  },
+  {
+    "file": "fighter-red.glb",
+    "name": "战斗机",
+    "team": "red",
+    "triangles": 74,
+    "bytes": 10484
+  },
+  {
+    "file": "submarine-green.glb",
+    "name": "潜艇",
+    "team": "green",
+    "triangles": 372,
+    "bytes": 18012
+  },
+  {
+    "file": "submarine-red.glb",
+    "name": "潜艇",
+    "team": "red",
+    "triangles": 372,
+    "bytes": 18012
+  },
+  {
+    "file": "missileboat-green.glb",
+    "name": "导弹船",
+    "team": "green",
+    "triangles": 156,
+    "bytes": 18852
+  },
+  {
+    "file": "missileboat-red.glb",
+    "name": "导弹船",
+    "team": "red",
+    "triangles": 156,
+    "bytes": 18852
+  },
+  {
+    "file": "carrier-green.glb",
+    "name": "航天母舰",
+    "team": "green",
+    "triangles": 156,
+    "bytes": 22036
+  },
+  {
+    "file": "carrier-red.glb",
+    "name": "航天母舰",
+    "team": "red",
+    "triangles": 156,
+    "bytes": 22036
+  },
+  {
+    "file": "hospital-green.glb",
+    "name": "战地医院",
+    "team": "green",
+    "triangles": 180,
+    "bytes": 26320
+  },
+  {
+    "file": "hospital-red.glb",
+    "name": "战地医院",
+    "team": "red",
+    "triangles": 180,
+    "bytes": 26320
+  },
+  {
+    "file": "flak-green.glb",
+    "name": "高射炮",
+    "team": "green",
+    "triangles": 180,
+    "bytes": 20068
+  },
+  {
+    "file": "flak-red.glb",
+    "name": "高射炮",
+    "team": "red",
+    "triangles": 180,
+    "bytes": 20064
+  },
+  {
+    "file": "aaInfantry-green.glb",
+    "name": "防空步兵",
+    "team": "green",
+    "triangles": 132,
+    "bytes": 16660
+  },
+  {
+    "file": "aaInfantry-red.glb",
+    "name": "防空步兵",
+    "team": "red",
+    "triangles": 132,
+    "bytes": 16660
+  }
+]
