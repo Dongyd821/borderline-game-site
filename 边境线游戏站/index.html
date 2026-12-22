@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111713">
-  <meta name="description" content="边境线：免费体验原创 3D 即时战略游戏，下载 Windows 安装版或免安装版。">
+  <meta name="description" content="边境线：原创低多边形 3D 即时战略。六大地图、五倍战区、八国阵营与海陆空联合编队，免费试玩或下载 Windows 版。">
   <title>边境线 · 免费游戏站</title>
   <style>
     :root {
@@ -167,6 +167,83 @@
       letter-spacing: .12em;
       text-shadow: 0 1px 5px #111;
     }
+    .promo {
+      width: min(1520px, calc(100% - 48px));
+      margin: clamp(24px, 4vw, 48px) auto;
+    }
+    .promo-viewport {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid #465448;
+      border-radius: 6px;
+      background: #101713;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .28);
+      touch-action: pan-y;
+    }
+    .promo-slide {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .45s ease;
+    }
+    .promo-slide.is-active { opacity: 1; visibility: visible; }
+    .promo-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .promo-arrow {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      display: grid;
+      width: 44px;
+      height: 52px;
+      place-items: center;
+      border: 1px solid rgba(237, 242, 235, .28);
+      border-radius: 4px;
+      background: rgba(15, 21, 17, .72);
+      color: var(--ink);
+      font: 32px/1 var(--mono);
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .promo-arrow:hover { border-color: var(--green); background: rgba(15, 21, 17, .94); }
+    .promo-prev { left: 16px; }
+    .promo-next { right: 16px; }
+    .promo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 23px 4px 0;
+    }
+    .promo-copy { min-width: 0; }
+    .promo-copy h1 { max-width: 860px; margin: 7px 0 5px; font-size: clamp(27px, 4vw, 46px); line-height: 1.18; letter-spacing: -.04em; }
+    .promo-copy p { max-width: 780px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .promo-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+    .promo-dots { display: flex; align-items: center; gap: 8px; margin-right: 5px; }
+    .promo-dots button {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 1px solid #829087;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .promo-dots button[aria-pressed="true"] { width: 22px; border-color: var(--green); border-radius: 6px; background: var(--green); }
+    .promo-play {
+      min-height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .promo-play:hover { border-color: var(--green); color: var(--green); }
 
     .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -274,6 +351,9 @@
 
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 560px); }
+      .promo { width: calc(100% - 32px); margin: 24px auto 38px; }
+      .promo-footer { align-items: flex-start; flex-direction: column; gap: 17px; }
+      .promo-actions { justify-content: flex-start; }
       .hero { width: min(100% - 32px, 560px); min-height: 0; }
       .nav { min-height: 66px; }
       .nav-links { gap: 14px; }
@@ -295,6 +375,13 @@
       .brand { font-size: 13px; }
       .nav-links { gap: 10px; }
       .nav-links a { font-size: 10px; }
+      .promo-arrow { width: 34px; height: 42px; font-size: 25px; }
+      .promo-prev { left: 8px; }
+      .promo-next { right: 8px; }
+      .promo-copy p { font-size: 12px; }
+      .promo-actions { gap: 8px; }
+      .promo-actions .button { min-height: 40px; padding: 0 12px; font-size: 12px; }
+      .promo-dots { margin-right: 1px; }
       .hero { width: min(100% - 32px, 560px); }
       .hero-art, .map-svg { min-height: 250px; }
       .download-grid, .about-grid { grid-template-columns: 1fr; }
@@ -316,6 +403,7 @@
         <span>边境线<small>FREE GAME STATION</small></span>
       </a>
       <div class="nav-links">
+        <a href="#promo">宣传展示</a>
         <a href="#about">游戏介绍</a>
         <a href="#downloads">下载中心</a>
         <a href="#comments">评论区</a>
@@ -325,82 +413,56 @@
   </header>
 
   <main id="top">
-    <div class="wrap hero">
-      <div>
-        <div class="eyebrow">独立游戏 · 即时战略</div>
-        <h1>你的战场，<br><em>由你指挥。</em></h1>
-        <p class="hero-copy">免费体验原创 3D 即时战略游戏《边境线》。建设基地、集结陆海空部队，在辽阔战场上争夺主动权与最后的胜利。</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="../index.html"><span class="button-arrow">▶</span> 立即试玩</a>
+    <section class="promo" id="promo" aria-label="边境线游戏宣传轮播">
+      <div class="promo-viewport" aria-roledescription="轮播图">
+        <figure class="promo-slide is-active" aria-hidden="false">
+          <img src="images/01-borderline-frontline.png" alt="边境线宣传图：守护国土，守住不让。集结海陆空力量，筑起边境防线。" fetchpriority="high">
+        </figure>
+        <figure class="promo-slide" aria-hidden="true">
+          <img src="images/02-six-battlefields.png" alt="六种战场宣传图：草原、沙漠、戈壁、冰天雪地、小岛与海洋；六大地图面积扩大五倍。" loading="lazy">
+        </figure>
+        <figure class="promo-slide" aria-hidden="true">
+          <img src="images/03-combined-arms.png" alt="海陆空联合兵种宣传图：坦克、导弹车、高射炮、飞艇、直升机、战机、舰船与步兵。" loading="lazy">
+        </figure>
+        <figure class="promo-slide" aria-hidden="true">
+          <img src="images/04-eight-factions.png" alt="八国阵营宣传图：中国、美国、俄罗斯、欧盟、南非、巴西、印度与日本。" loading="lazy">
+        </figure>
+        <button class="promo-arrow promo-prev" type="button" aria-label="上一张宣传图">‹</button>
+        <button class="promo-arrow promo-next" type="button" aria-label="下一张宣传图">›</button>
+      </div>
+      <div class="promo-footer">
+        <div class="promo-copy" aria-live="polite" aria-atomic="true">
+          <div class="section-kicker" id="promo-kicker">01 / DEFEND THE FRONTIER</div>
+          <h1 id="promo-title">守护国土，守住不让。</h1>
+          <p id="promo-description">集结海陆空力量，筑起你的边境防线。原创低多边形 3D 即时战略，Windows 离线单人体验。</p>
+        </div>
+        <div class="promo-actions">
+          <div class="promo-dots" role="group" aria-label="选择宣传图">
+            <button type="button" aria-label="第 1 张：守护国土" aria-pressed="true"></button>
+            <button type="button" aria-label="第 2 张：六种战场" aria-pressed="false"></button>
+            <button type="button" aria-label="第 3 张：联合兵种" aria-pressed="false"></button>
+            <button type="button" aria-label="第 4 张：八国阵营" aria-pressed="false"></button>
+          </div>
+          <button class="promo-play" type="button" aria-label="暂停轮播" aria-pressed="false">暂停</button>
+          <a class="button button-primary" href="../index.html">立即试玩 <span class="button-arrow">▶</span></a>
           <a class="button" href="#downloads">下载游戏 <span class="button-arrow">↓</span></a>
         </div>
-        <p class="hero-footnote">可直接试玩 · Windows 10/11 安装版与免安装版 · 单人离线游戏</p>
       </div>
-      <div class="hero-art" role="img" aria-label="以绿色地形和战术标记绘制的原创战场示意图">
-        <div class="art-label"><span class="live-dot"></span> 战区 04 / 前线态势</div>
-        <svg class="map-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-              <path d="M32 0H0V32" fill="none" stroke="#a2b59b" stroke-opacity=".13" stroke-width="1"/>
-            </pattern>
-            <linearGradient id="terrain" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#455640"/>
-              <stop offset="1" stop-color="#263b2d"/>
-            </linearGradient>
-            <radialGradient id="glow">
-              <stop offset="0" stop-color="#db7154" stop-opacity=".25"/>
-              <stop offset="1" stop-color="#db7154" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="640" height="420" fill="url(#terrain)"/>
-          <path d="M0 65 96 24l79 22 63-24 71 33 90-26 62 36 83-14 96 39v50l-69 27-24 52-74 17-44 66-100 9-54 42H0Z" fill="#758166" opacity=".27"/>
-          <path d="M0 301 91 267l73 27 81-39 97 26 65-48 103 20 65-40 65 14v193H0Z" fill="#172a25" opacity=".55"/>
-          <path d="M-20 354c119-62 175-72 279-67 95 5 139-8 225-59 70-41 111-61 180-64" fill="none" stroke="#d3b77f" stroke-opacity=".54" stroke-width="18"/>
-          <path d="M-20 354c119-62 175-72 279-67 95 5 139-8 225-59 70-41 111-61 180-64" fill="none" stroke="#29342c" stroke-width="12" stroke-dasharray="3 8"/>
-          <rect width="640" height="420" fill="url(#grid)"/>
-          <circle cx="488" cy="152" r="115" fill="url(#glow)"/>
-          <g fill="#91ab75" opacity=".6">
-            <path d="m87 123 12-24 12 24h-8l9 15H86l9-15Z"/><path d="m137 104 10-20 11 20h-7l8 13h-23l8-13Z"/>
-            <path d="m216 188 11-22 11 22h-7l8 14h-24l8-14Z"/><path d="m366 91 12-23 12 23h-8l9 15h-26l9-15Z"/>
-            <path d="m557 275 12-23 12 23h-8l9 15h-26l9-15Z"/><path d="m309 337 10-20 11 20h-7l8 13h-23l8-13Z"/>
-          </g>
-          <g stroke="#d6e0d1" stroke-opacity=".46" stroke-width="1">
-            <path d="M77 253h54v43H77zM91 240h26v13H91zM91 271h26M104 253v43"/>
-            <path d="M467 81h54v43h-54zM481 68h26v13h-26zM481 99h26M494 81v43"/>
-          </g>
-          <g>
-            <circle cx="106" cy="264" r="24" fill="#9fc46f" fill-opacity=".12" stroke="#b7db72" stroke-opacity=".7" stroke-dasharray="3 4"/>
-            <path d="m106 253 12 11-12 11-12-11z" fill="#b7db72"/><circle cx="106" cy="264" r="3" fill="#263323"/>
-            <circle cx="493" cy="104" r="25" fill="#df634e" fill-opacity=".1" stroke="#df634e" stroke-opacity=".75" stroke-dasharray="3 4"/>
-            <path d="m493 91 13 13-13 13-13-13z" fill="#df634e"/><path d="m489 100 8 8m0-8-8 8" stroke="#2b1715" stroke-width="2"/>
-          </g>
-          <g fill="#dbe3d7" font-family="monospace" font-size="9" letter-spacing="2">
-            <text x="54" y="221">ALPHA BASE</text><text x="451" y="57">HOSTILE ZONE</text>
-            <text x="282" y="218" fill="#d3b77f">SUPPLY ROUTE</text>
-          </g>
-          <g stroke="#e4ebdf" stroke-opacity=".35" fill="none">
-            <path d="M18 22h24M18 22v24M622 22h-24M622 22v24M18 398h24M18 398v-24M622 398h-24M622 398v-24"/>
-            <path d="M32 54v22m-4-18 4-4 4 4" />
-          </g>
-          <text x="24" y="95" fill="#dbe3d7" font-family="monospace" font-size="8" letter-spacing="1">N</text>
-        </svg>
-        <div class="map-caption">37° 18′ N &nbsp; / &nbsp; MAP GRID 04-B</div>
-      </div>
-    </div>
+    </section>
 
     <div class="facts">
       <div class="wrap facts-grid">
-        <div class="fact"><span class="fact-mark">01 / PLAY</span><strong>免费游玩</strong><span>打开网页，即刻进入战场</span></div>
-        <div class="fact"><span class="fact-mark">02 / BUILD</span><strong>基地经营</strong><span>采集资源，发展战争工业</span></div>
-        <div class="fact"><span class="fact-mark">03 / COMMAND</span><strong>即时指挥</strong><span>陆海空单位，多兵种协同</span></div>
-        <div class="fact"><span class="fact-mark">04 / OFFLINE</span><strong>单人离线</strong><span>本地运行，无需注册</span></div>
+        <div class="fact"><span class="fact-mark">01 / BATTLEFIELDS</span><strong>六大地图 · 五倍战区</strong><span>六种地形，拓展进攻路线</span></div>
+        <div class="fact"><span class="fact-mark">02 / COMBINED ARMS</span><strong>海陆空联合编队</strong><span>防空掩护、运输与战地救援</span></div>
+        <div class="fact"><span class="fact-mark">03 / FACTIONS</span><strong>八国阵营可选</strong><span>国旗标识，各阵营属性一致</span></div>
+        <div class="fact"><span class="fact-mark">04 / OFFLINE</span><strong>Windows 单人离线</strong><span>浏览器即玩，亦可下载安装</span></div>
       </div>
     </div>
 
     <section class="content wrap" id="downloads">
       <div class="section-heading">
         <div><div class="section-kicker">Download / 01</div><h2>选择你的版本</h2></div>
-        <p class="section-intro">选择 Windows 安装版，或下载免安装压缩包自行解压。也可以直接在浏览器中试玩。</p>
+        <p class="section-intro">选择 Windows 安装版，或下载免安装压缩包自行解压。也可以直接在浏览器中试玩，体验六大地图、八国阵营与海陆空作战。</p>
       </div>
       <article class="featured">
         <div class="featured-main">
@@ -430,14 +492,14 @@
 
     <section class="content wrap" id="about">
       <div class="section-heading">
-        <div><div class="section-kicker">About / 02</div><h2>在前线建立你的优势</h2></div>
-        <p class="section-intro">一款原创单人即时战略游戏。管理资源、布置防线，带领自己的部队向敌方基地推进；可浏览器即玩，也提供 Windows 桌面安装包。</p>
+        <div><div class="section-kicker">About / 02</div><h2>守一方山河，掌控整片战场</h2></div>
+        <p class="section-intro">原创低多边形 3D 即时战略游戏。六大地图扩展为五倍战区，八国阵营自由选择；部署基地、组织联合编队，运用防空、运输与救援守住前线。</p>
       </div>
       <div class="about-grid">
-        <article class="about-card"><span class="number">01 — BUILD</span><h3>建设与发展</h3><p>部署电厂、矿场、兵营和战车工厂，维持能源与资源供应，让基地持续运转。</p></article>
-        <article class="about-card"><span class="number">02 — COMMAND</span><h3>多兵种协同</h3><p>指挥步兵、坦克、飞机与舰船，运用编队和集合点，让不同作战单位协同推进。</p></article>
-        <article class="about-card"><span class="number">03 — EXPLORE</span><h3>多样战场</h3><p>从草原、沙漠到冰原与群岛，选择不同地形，调整你的作战路线与部署。</p></article>
-        <article class="about-card"><span class="number">04 — PLAY</span><h3>选择你的方式</h3><p>支持浏览器直接试玩、免安装 ZIP 和 Windows 10/11 安装程序。游戏为单人离线体验，建议使用鼠标操作。</p></article>
+        <article class="about-card"><span class="number">01 — BATTLEFIELDS</span><h3>六种战场，五倍战区</h3><p>草原、沙漠、戈壁、冰天雪地、小岛与海洋。大地图拉开基地距离，改变你的进攻路线与跨海部署。</p></article>
+        <article class="about-card"><span class="number">02 — COMBINED ARMS</span><h3>海陆空联合编队</h3><p>指挥坦克、步兵、导弹车、高射炮、飞艇、战机与舰船。编组部队、设置生产集合点，并运用直升机运输和医院救援。</p></article>
+        <article class="about-card"><span class="number">03 — EIGHT FACTIONS</span><h3>八国阵营，旗帜集结</h3><p>可选中国、美国、俄罗斯、欧盟、南非、巴西、印度与日本；阵营以旗帜区分，不提供属性加成。</p></article>
+        <article class="about-card"><span class="number">04 — COMMAND</span><h3>基地、编队与战术</h3><p>经营能源与生产线，使用 Ctrl+1–9 保存部队、数字键召回、Shift 合并编队，并开启自动跟随视角。</p></article>
       </div>
     </section>
 
@@ -467,6 +529,130 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      const carousel = document.querySelector(".promo");
+      if (!carousel) return;
+
+      const slides = Array.from(carousel.querySelectorAll(".promo-slide"));
+      const dots = Array.from(carousel.querySelectorAll(".promo-dots button"));
+      const kicker = document.getElementById("promo-kicker");
+      const title = document.getElementById("promo-title");
+      const description = document.getElementById("promo-description");
+      const toggle = carousel.querySelector(".promo-play");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const captions = [
+        {
+          kicker: "01 / DEFEND THE FRONTIER",
+          title: "守护国土，守住不让。",
+          description: "集结海陆空力量，筑起你的边境防线。原创低多边形 3D 即时战略，Windows 离线单人体验。"
+        },
+        {
+          kicker: "02 / SIX BATTLEFIELDS",
+          title: "六种战场，六种进攻路线。",
+          description: "草原、沙漠、戈壁、冰天雪地、小岛与海洋。地图面积扩大五倍，拉开基地距离，开辟跨海战线。"
+        },
+        {
+          kicker: "03 / COMBINED ARMS",
+          title: "海陆空集结，战场由你指挥。",
+          description: "从主战坦克、防空部队到飞艇与海军，编组部队、设置集合点，配合运输直升机和战地医院。"
+        },
+        {
+          kicker: "04 / EIGHT FACTIONS",
+          title: "选择阵营，升起你的旗帜。",
+          description: "中国、美国、俄罗斯、欧盟、南非、巴西、印度与日本。八国旗帜各异，阵营单位属性一致。"
+        }
+      ];
+      let activeIndex = 0;
+      let timer = null;
+      let pausedByUser = false;
+      let pointerInside = false;
+      let focusInside = false;
+      let touchStartX = null;
+
+      function stopTimer() {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (pausedByUser || reducedMotion.matches || pointerInside || focusInside || document.hidden) return;
+        timer = window.setInterval(function () {
+          showSlide(activeIndex + 1);
+        }, 6500);
+      }
+
+      function showSlide(index) {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+          const active = i === activeIndex;
+          slide.classList.toggle("is-active", active);
+          slide.setAttribute("aria-hidden", String(!active));
+          dots[i].setAttribute("aria-pressed", String(active));
+        });
+        kicker.textContent = captions[activeIndex].kicker;
+        title.textContent = captions[activeIndex].title;
+        description.textContent = captions[activeIndex].description;
+        startTimer();
+      }
+
+      carousel.querySelector(".promo-prev").addEventListener("click", function () {
+        showSlide(activeIndex - 1);
+      });
+      carousel.querySelector(".promo-next").addEventListener("click", function () {
+        showSlide(activeIndex + 1);
+      });
+      dots.forEach(function (dot, i) {
+        dot.addEventListener("click", function () {
+          showSlide(i);
+        });
+      });
+      toggle.addEventListener("click", function () {
+        pausedByUser = !pausedByUser;
+        toggle.textContent = pausedByUser ? "播放" : "暂停";
+        toggle.setAttribute("aria-label", pausedByUser ? "继续轮播" : "暂停轮播");
+        toggle.setAttribute("aria-pressed", String(pausedByUser));
+        startTimer();
+      });
+      carousel.addEventListener("pointerenter", function () {
+        pointerInside = true;
+        stopTimer();
+      });
+      carousel.addEventListener("pointerleave", function () {
+        pointerInside = false;
+        startTimer();
+      });
+      carousel.addEventListener("focusin", function () {
+        focusInside = true;
+        stopTimer();
+      });
+      carousel.addEventListener("focusout", function (event) {
+        if (!carousel.contains(event.relatedTarget)) {
+          focusInside = false;
+          startTimer();
+        }
+      });
+      carousel.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") showSlide(activeIndex - 1);
+        if (event.key === "ArrowRight") showSlide(activeIndex + 1);
+      });
+      carousel.addEventListener("pointerdown", function (event) {
+        touchStartX = event.pointerType === "touch" ? event.clientX : null;
+      });
+      carousel.addEventListener("pointerup", function (event) {
+        if (touchStartX === null) return;
+        const distance = event.clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(distance) > 48) showSlide(activeIndex + (distance < 0 ? 1 : -1));
+      });
+      document.addEventListener("visibilitychange", startTimer);
+      reducedMotion.addEventListener("change", startTimer);
+      startTimer();
+    }());
+  </script>
   <script>
     (function () {
       const config = {
