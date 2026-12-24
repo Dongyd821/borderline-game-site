@@ -2,7 +2,21 @@
 
 这是一个无构建步骤的中文静态游戏下载网站。直接用浏览器打开 `index.html` 即可预览；试玩链接指向上一级目录的游戏页面，下载链接指向当前的 Windows 安装程序和免安装压缩包。
 
-当前正式发行版为 [v1.0.0](https://github.com/Dongyd821/borderline-game-site/releases/tag/v1.0.0)。游戏支持离线单人游玩；公网注册和真人匹配需要运营者另行部署 Node.js 后端。
+当前正式发行版为 [v1.0.0](https://github.com/Dongyd821/borderline-game-site/releases/tag/v1.0.0)。游戏支持离线单人游玩。GitHub Pages 是静态托管，不提供账号或实时对战；公网账号与真人匹配需要部署根目录中的 Cloudflare Worker。完成部署后，使用 Cloudflare Worker 的 HTTPS 游戏网址注册、登录和对战。
+
+## 部署 Cloudflare 账号与对战服务
+
+仓库根目录包含 Cloudflare Worker、D1 数据库迁移和 Durable Object 对局引擎。部署后的 Worker 同时托管游戏静态文件和同源 `/api/*`、`/ws` 服务。GitHub Pages 仍可作为下载/宣传入口，但账号和联机功能必须在 Worker 网址中使用。
+
+1. 安装 Node.js 20 或更高版本，并准备 Cloudflare 账号。登录命令为 `npx wrangler@4 login`。
+2. 在仓库根目录运行 `npx wrangler@4 d1 create borderline-game`。将命令返回的数据库 ID 填入根目录 `wrangler.jsonc` 的 `d1_databases[0].database_id`，不要保留 `REPLACE_WITH_D1_DATABASE_ID`。
+3. 运行 `npx wrangler@4 d1 migrations apply borderline-game --remote`，创建账号和会话表。
+4. 运行 `npx wrangler@4 deploy`，然后在 Cloudflare Dashboard 为 Worker 启用 `workers.dev` 子域名或绑定自定义域名。
+5. 打开 Cloudflare 显示的 HTTPS Worker 网址；注册、登录和联机大厅均在此同源运行。若用户从 GitHub Pages 进入，在联机大厅展开“连接 Cloudflare 联机服务器”，粘贴 Worker 网址并打开。
+
+用户密码使用带独立随机盐的 PBKDF2-SHA-256 哈希存储；登录态使用 30 天 HttpOnly、Secure、SameSite Cookie，写请求校验同源及 CSRF token；每个 IP 每 15 分钟最多尝试 30 次、每个 IP/账号组合最多 10 次。账号数据保存在 D1；匹配队列和对局状态保存在 Durable Object。微信/Facebook 登录未配置，不会显示为可用。
+
+部署前可运行 `node --test worker/*.test.mjs` 验证认证路由和服务端对局逻辑。Cloudflare 账号、D1 ID 和 Worker 域名属于部署者配置，当前仓库无法代替账号持有人完成这些步骤。
 
 ## 本地预览
 
