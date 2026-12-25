@@ -3,6 +3,12 @@
   "name": "borderline-game-site",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-24",
+  "routes": [
+    {
+      "pattern": "game.borderline.com.cn",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

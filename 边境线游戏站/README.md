@@ -11,8 +11,9 @@
 1. 安装 Node.js 20 或更高版本，并准备 Cloudflare 账号。登录命令为 `npx wrangler@4 login`。
 2. 在仓库根目录运行 `npx wrangler@4 d1 create borderline-game`。将命令返回的数据库 ID 填入根目录 `wrangler.jsonc` 的 `d1_databases[0].database_id`，不要保留 `REPLACE_WITH_D1_DATABASE_ID`。
 3. 运行 `npx wrangler@4 d1 migrations apply borderline-game --remote`，创建账号和会话表。
-4. 运行 `npx wrangler@4 deploy`，然后在 Cloudflare Dashboard 为 Worker 启用 `workers.dev` 子域名或绑定自定义域名。
-5. 打开 Cloudflare 显示的 HTTPS Worker 网址；注册、登录和联机大厅均在此同源运行。若用户从 GitHub Pages 进入，在联机大厅展开“连接 Cloudflare 联机服务器”，粘贴 Worker 网址并打开。
+4. 将 `borderline.com.cn` 添加到 Cloudflare。把 Cloudflare 分配的两个名称服务器填到阿里云域名 DNS 修改页；切换前确认现有邮件或其他 DNS 记录已在 Cloudflare 配好。
+5. 确认 Cloudflare 区域状态为 Active 后，运行 `npx wrangler@4 deploy`。Worker 会绑定到 `game.borderline.com.cn` 并自动配置 DNS/HTTPS。
+6. 打开 `https://game.borderline.com.cn`；注册、登录和联机大厅均在此同源运行。若用户从 GitHub Pages 进入，在联机大厅展开“连接 Cloudflare 联机服务器”，粘贴此网址并打开。
 
 用户密码使用带独立随机盐的 PBKDF2-SHA-256 哈希存储；登录态使用 30 天 HttpOnly、Secure、SameSite Cookie，写请求校验同源及 CSRF token；每个 IP 每 15 分钟最多尝试 30 次、每个 IP/账号组合最多 10 次。账号数据保存在 D1；匹配队列和对局状态保存在 Durable Object。微信/Facebook 登录未配置，不会显示为可用。
 
