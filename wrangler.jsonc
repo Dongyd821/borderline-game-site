@@ -18,7 +18,7 @@
     {
       "binding": "DB",
       "database_name": "borderline-game",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "87888896-d163-44f0-aea7-9cb48d3763c4",
       "migrations_dir": "worker/migrations"
     }
   ],
